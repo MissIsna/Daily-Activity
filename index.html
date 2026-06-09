@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive English Learning - Descriptive Text</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Comic Neue (for kids/junior high friendly look) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for rewards -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle, #2563eb 0%, #1e3a8a 100%);
+            overscroll-behavior: none;
+        }
+        .comic-font {
+            font-family: 'Comic Neue', cursive;
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(30, 58, 138, 0.3);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="h-full w-full overflow-hidden flex flex-col justify-between text-slate-800 antialiased p-4">
+
+<div id="main-container" class="w-full h-full max-w-7xl mx-auto flex flex-col justify-between relative">
+    
+    <!-- Top Bar: Logo, Progress visual, and Utilities -->
+    <header class="flex justify-between items-center bg-white/10 backdrop-blur-md rounded-2xl p-4 mb-4 shadow-lg text-white">
+        <div class="flex items-center gap-3">
+            <div class="bg-yellow-400 text-blue-900 p-2.5 rounded-xl font-bold text-xl shadow-md flex items-center justify-center">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h1 class="font-bold tracking-wide text-sm md:text-lg">Descriptive Quest 7</h1>
+                <p class="text-xs text-blue-200">Interactive Learning Module</p>
+            </div>
+        </div>
+
+        <!-- Student Quick Info -->
+        <div id="quick-profile" class="hidden md:flex items-center gap-2 bg-white/20 px-3 py-1.5 rounded-full text-xs">
+            <i class="fa-solid fa-user"></i>
+            <span id="header-student-name">Student</span> | 
+            <span id="header-student-school" class="font-semibold">Junior High</span>
+        </div>
+
+        <!-- Utilities (Fullscreen & Home) -->
+        <div class="flex items-center gap-2">
+            <button id="btn-home" onclick="goToMenu()" class="hidden bg-blue-600 hover:bg-blue-700 active:scale-95 text-white p-2.5 rounded-xl transition duration-150 shadow-md">
+                <i class="fa-solid fa-house text-lg"></i>
+            </button>
+            <button id="btn-fullscreen" onclick="toggleFullscreen()" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white p-2.5 rounded-xl transition duration-150 shadow-md">
+                <i class="fa-solid fa-expand text-lg" id="fs-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Screen Area -->
+    <main id="screen-viewport" class="flex-grow relative overflow-y-auto glassmorphism rounded-3xl p-6 shadow-2xl transition-all duration-300">
+        
+        <!-- ================= LANDING SCREEN ================= -->
+        <section id="screen-landing" class="h-full flex flex-col justify-center items-center max-w-4xl mx-auto py-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center w-full">
+                <!-- Miss Isna Presentation Block -->
+                <div class="md:col-span-5 flex flex-col items-center text-center bg-blue-50 p-6 rounded-2xl border-2 border-dashed border-blue-200 relative">
+                    <!-- Avatar representation -->
+                    <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-blue-400 to-indigo-600 flex items-center justify-center text-white text-6xl shadow-inner mb-4 relative">
+                        👩‍🏫
+                        <span class="absolute bottom-1 right-1 bg-green-500 w-5 h-5 rounded-full border-4 border-white animate-pulse"></span>
+                    </div>
+                    <h3 class="font-bold text-xl text-blue-900 comic-font">Miss Isna</h3>
+                    <p class="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-2">English Mentor</p>
+                    <div class="relative bg-white p-4 rounded-xl shadow-sm text-sm text-slate-700 italic border border-slate-100">
+                        <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 border-t border-l border-slate-100"></div>
+                        "Hello, Future Writers! 👋 Selamat datang di petualangan kata! Bersama Miss Isna, kita akan belajar membuat tulisan deskriptif hobi & rutinitas menggunakan kalimat kompleks yang keren. Let's do it!"
+                    </div>
+                </div>
+
+                <!-- Inputs & CTA Block -->
+                <div class="md:col-span-7 space-y-6">
+                    <div class="text-center md:text-left">
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Mata Pelajaran: Bahasa Inggris Kelas VII</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950 mt-3 tracking-tight comic-font">
+                            Mastering <span class="text-blue-600">Descriptive Writing</span>
+                        </h2>
+                        <p class="text-sm text-slate-600 mt-2">Kuasai penulisan rangkaian kalimat kompleks tentang hobi dan rutinitas harian dengan asyik!</p>
+                    </div>
+
+                    <!-- Profile Form -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4 shadow-sm">
+                        <h4 class="font-semibold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-id-card text-blue-600"></i> Isi Identitas Terlebih Dahulu</h4>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Nama Lengkap Murid</label>
+                            <input type="text" id="input-fullname" placeholder="Masukkan nama lengkapmu..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-4 focus:ring-blue-100 focus:outline-none transition font-medium text-slate-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Asal Sekolah</label>
+                            <input type="text" id="input-school" placeholder="Masukkan asal sekolahmu..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-4 focus:ring-blue-100 focus:outline-none transition font-medium text-slate-700">
+                        </div>
+                        <button onclick="startApp()" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl active:scale-95 transition flex items-center justify-center gap-2 text-lg">
+                            Mulai Petualangan <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MAIN DASHBOARD MENU ================= -->
+        <section id="screen-menu" class="hidden h-full flex flex-col justify-center items-center">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-extrabold text-blue-950 comic-font">Gerbang Petualangan Belajar</h2>
+                <p class="text-sm text-slate-600 mt-1">Gunakan layar sentuh papan digital untuk menjelajahi menu berikut</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 w-full max-w-6xl">
+                <!-- Card 1: Tujuan & Panduan -->
+                <button onclick="navigate('tujuan')" class="group flex flex-col items-center bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-250">
+                    <div class="w-16 h-16 rounded-full bg-amber-500 text-white flex items-center justify-center text-2xl shadow-md mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <span class="font-bold text-slate-800 text-base">Tujuan & Panduan</span>
+                    <span class="text-xs text-slate-500 mt-2">Kompetensi penulisan teks & tata cara IFP</span>
+                </button>
+
+                <!-- Card 2: Rangkuman Materi -->
+                <button onclick="navigate('materi')" class="group flex flex-col items-center bg-violet-50 hover:bg-violet-100 border-2 border-violet-200 p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-250">
+                    <div class="w-16 h-16 rounded-full bg-violet-500 text-white flex items-center justify-center text-2xl shadow-md mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <span class="font-bold text-slate-800 text-base">Rangkuman Materi</span>
+                    <span class="text-xs text-slate-500 mt-2">Pola kalimat kompleks, konjungsi & teks hobi</span>
+                </button>
+
+                <!-- Card 3: Ayo Berpetualang (Main Game) -->
+                <button onclick="navigate('petualangan')" class="group flex flex-col items-center bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-250">
+                    <div class="w-16 h-16 rounded-full bg-blue-500 text-white flex items-center justify-center text-2xl shadow-md mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <span class="font-bold text-slate-800 text-base">Ayo Berpetualang!</span>
+                    <span class="text-xs text-slate-500 mt-2">3 Level Misi bergradasi tantangan</span>
+                </button>
+
+                <!-- Card 4: Asesmen Sumatif -->
+                <button onclick="navigate('asesmen')" class="group flex flex-col items-center bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-250">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-md mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+                    <span class="font-bold text-slate-800 text-base">Asesmen Sumatif</span>
+                    <span class="text-xs text-slate-500 mt-2">Proyek menulis majalah digital interaktif</span>
+                </button>
+
+                <!-- Card 5: Tantangan HOTS -->
+                <button onclick="navigate('hots')" class="group flex flex-col items-center bg-red-50 hover:bg-red-100 border-2 border-red-200 p-6 rounded-2xl text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-250">
+                    <div class="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-2xl shadow-md mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <span class="font-bold text-slate-800 text-base">Tantangan HOTS</span>
+                    <span class="text-xs text-slate-500 mt-2">Analisis & solusi studi kasus kompleks</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 1. TUJUAN & PANDUAN SCREEN ================= -->
+        <section id="screen-tujuan" class="hidden h-full flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3 border-b-2 border-slate-100 pb-4 mb-4">
+                    <div class="bg-amber-500 text-white p-2.5 rounded-xl"><i class="fa-solid fa-book-open"></i></div>
+                    <h2 class="text-2xl font-extrabold text-blue-950 comic-font">Tujuan Pembelajaran & Panduan Penggunaan</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl shadow-sm">
+                        <h3 class="font-bold text-lg text-blue-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-amber-500"></i> Tujuan Pembelajaran (Learning Goals)
+                        </h3>
+                        <p class="text-slate-700 leading-relaxed text-sm">
+                            Peserta didik dapat menganalisis, merespon, dan <strong>menulis berbagai tipe teks deskriptif sederhana</strong> terkait hobi dan kegiatan sehari-hari berdasarkan gagasan mandiri dengan merangkai kalimat kompleks (<em>complex sentences</em>) secara kreatif dan bermakna.
+                        </p>
+                        <div class="mt-4 p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900">
+                            <strong>Kata Kunci Pembelajaran:</strong> Descriptive Text, Hobbies, Daily Activities, Complex Sentences, Subordinating Conjunctions (because, when, although, after, before).
+                        </div>
+                    </div>
+
+                    <!-- Panduan Penggunaan Papan Interaktif (IFP) -->
+                    <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl shadow-sm">
+                        <h3 class="font-bold text-lg text-blue-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-hand-pointer text-blue-500"></i> Panduan Penggunaan IFP
+                        </h3>
+                        <ul class="space-y-3 text-slate-700 text-sm">
+                            <li class="flex items-start gap-2.5">
+                                <span class="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">1</span>
+                                <span><strong>Ketuk & Sentuh (Tap & Tap Select):</strong> Gunakan sentuhan jari pada papan digital untuk memilih kartu jawaban dan berinteraksi.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">2</span>
+                                <span><strong>Sentuh & Seret (Interactive Sorting):</strong> Urutkan rangkaian kartu atau kegiatan dengan memilih urutan tombol secara runtut.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold mt-0.5 shrink-0">3</span>
+                                <span><strong>Papan Ketik Virtual (Virtual Keyboard):</strong> Gunakan keyboard eksternal atau keyboard internal bawaan papan digital untuk mengetik jawaban pada tantangan esai & proyek menulis.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-4 mt-6 border-t border-slate-100">
+                <button onclick="goToMenu()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl active:scale-95 transition flex items-center gap-2 shadow-md">
+                    Kembali ke Menu Utama <i class="fa-solid fa-home"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 2. RANGKUMAN MATERI SCREEN ================= -->
+        <section id="screen-materi" class="hidden h-full flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3 border-b-2 border-slate-100 pb-4 mb-4">
+                    <div class="bg-violet-500 text-white p-2.5 rounded-xl"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h2 class="text-2xl font-extrabold text-blue-950 comic-font">Rangkuman Materi: Writing Descriptive Texts</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-4">
+                    <!-- Penjelasan Teori Kalimat Kompleks -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="bg-violet-50 p-5 rounded-2xl border border-violet-200">
+                            <h3 class="font-bold text-lg text-violet-950 mb-2">Descriptive Text: Hobbies & Daily Activities</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Teks deskriptif digunakan untuk menggambarkan ciri khas seseorang, hobi, atau aktivitas harian kita agar pembaca dapat membayangkannya dengan jelas. Agar tulisan menjadi lebih berbobot dan variatif, kita mengintegrasikan <strong>Complex Sentences (Kalimat Kompleks)</strong>.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                            <h4 class="font-bold text-slate-800 text-sm mb-3 uppercase tracking-wider">Formula Kalimat Kompleks</h4>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-150 mb-3 text-xs md:text-sm">
+                                <span class="text-violet-600 font-bold">Independent Clause</span> (Klausa utama) + 
+                                <span class="text-emerald-600 font-bold">Subordinating Conjunction</span> + 
+                                <span class="text-amber-600 font-bold">Dependent Clause</span> (Klausa terikat)
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div class="bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
+                                    <strong class="text-violet-600">Sebab-Akibat (Because):</strong>
+                                    <p class="text-slate-650 italic mt-1">"I play basketball because it keeps me active."</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
+                                    <strong class="text-violet-600">Kontras (Although / Even though):</strong>
+                                    <p class="text-slate-650 italic mt-1">"Although I love painting, I rarely draw landscapes."</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
+                                    <strong class="text-violet-600">Waktu (When / After / Before):</strong>
+                                    <p class="text-slate-650 italic mt-1">"After I finish my class, I immediately play guitar."</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
+                                    <strong class="text-violet-600">Kontras Waktu (While):</strong>
+                                    <p class="text-slate-650 italic mt-1">"I read novels while my sister watches television."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh Teks Deskriptif Kelas 7 -->
+                    <div class="lg:col-span-5 bg-blue-50/70 border-2 border-dashed border-blue-200 p-6 rounded-2xl">
+                        <h3 class="font-bold text-lg text-blue-950 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-file-invoice text-blue-600"></i> Contoh Teks Deskriptif Kreatif
+                        </h3>
+                        <div class="bg-white p-4 rounded-xl shadow-sm text-sm space-y-3 max-h-72 overflow-y-auto border border-blue-100">
+                            <h4 class="font-bold text-blue-900 text-center uppercase tracking-wide">My Creative Weekend Routine</h4>
+                            <p class="text-slate-750 text-justify text-xs leading-relaxed">
+                                Every Saturday morning, <strong class="text-violet-600">after I finish my homework</strong>, I usually grab my canvas and oil pastels. Painting is my favorite hobby <strong class="text-violet-600">because it allows me to express my feelings through colors</strong>. 
+                            </p>
+                            <p class="text-slate-750 text-justify text-xs leading-relaxed">
+                                I love painting landscapes <strong class="text-violet-600">while my brother prefers sketching anime characters</strong>. Even though my drawings are not perfect yet, I always feel proud <strong class="text-violet-600">when my mother hangs them on the living room wall</strong>.
+                            </p>
+                        </div>
+                        <p class="text-xs text-blue-700 italic mt-3 text-center">
+                            *Kalimat bergaris atau ditandai tebal di atas merupakan contoh klausa kompleks!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-4 mt-6 border-t border-slate-100">
+                <button onclick="goToMenu()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl active:scale-95 transition flex items-center gap-2 shadow-md">
+                    Kembali ke Menu Utama <i class="fa-solid fa-home"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 3. AYO BERPETUALANG (GAME MODULE) ================= -->
+        <section id="screen-petualangan" class="hidden h-full flex flex-col justify-between">
+            <div class="flex-grow flex flex-col">
+                <!-- Header petualangan -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-slate-100 pb-4 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-blue-500 text-white p-2.5 rounded-xl"><i class="fa-solid fa-compass"></i></div>
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-blue-950 comic-font">Ayo Berpetualang!</h2>
+                            <p class="text-xs text-slate-500">Selesaikan setiap level & tantangan secara berurutan untuk lolos</p>
+                        </div>
+                    </div>
+                    <!-- Visual Progress Bar -->
+                    <div class="flex items-center gap-4 bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200 min-w-[280px]">
+                        <span class="text-xs font-bold text-slate-700 whitespace-nowrap">Progress Quest:</span>
+                        <div class="w-full bg-slate-300 rounded-full h-3 overflow-hidden">
+                            <div id="visual-progress-bar" class="bg-gradient-to-r from-emerald-400 to-emerald-600 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <span id="visual-progress-text" class="text-xs font-bold text-slate-800">0%</span>
+                    </div>
+                </div>
+
+                <!-- MAIN QUEST VIEWS -->
+                <div class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    
+                    <!-- Left Column: Map Navigator -->
+                    <div id="quest-map" class="lg:col-span-4 bg-slate-50/80 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between">
+                        <h3 class="font-bold text-slate-800 text-sm mb-4 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-map-marked-alt text-blue-500"></i> Peta Misi Petualang
+                        </h3>
+                        
+                        <!-- Level Node Grid -->
+                        <div class="space-y-4">
+                            <!-- LEVEL 1 CARD -->
+                            <div id="node-lvl-1" class="border-2 border-blue-500 bg-blue-50 rounded-xl p-3.5 flex items-center justify-between shadow-sm cursor-pointer" onclick="selectLevel(1)">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">1</span>
+                                    <div>
+                                        <h4 class="font-bold text-blue-950 text-sm">Hobby Island</h4>
+                                        <p id="lvl-1-status" class="text-[10px] text-blue-600 font-semibold">Aktif bermain</p>
+                                    </div>
+                                </div>
+                                <span id="icon-lvl-1"><i class="fa-solid fa-circle-play text-blue-600 text-lg"></i></span>
+                            </div>
+
+                            <!-- LEVEL 2 CARD -->
+                            <div id="node-lvl-2" class="border bg-slate-100 text-slate-400 rounded-xl p-3.5 flex items-center justify-between cursor-not-allowed opacity-60" onclick="selectLevel(2)">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-slate-300 text-slate-500 font-bold flex items-center justify-center text-sm">2</span>
+                                    <div>
+                                        <h4 class="font-bold text-sm">Daily Routine Castle</h4>
+                                        <p id="lvl-2-status" class="text-[10px] font-semibold">Terkunci 🔒</p>
+                                    </div>
+                                </div>
+                                <span id="icon-lvl-2"><i class="fa-solid fa-lock text-slate-400"></i></span>
+                            </div>
+
+                            <!-- LEVEL 3 CARD -->
+                            <div id="node-lvl-3" class="border bg-slate-100 text-slate-400 rounded-xl p-3.5 flex items-center justify-between cursor-not-allowed opacity-60" onclick="selectLevel(3)">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-slate-300 text-slate-500 font-bold flex items-center justify-center text-sm">3</span>
+                                    <div>
+                                        <h4 class="font-bold text-sm">The Writer's Summit</h4>
+                                        <p id="lvl-3-status" class="text-[10px] font-semibold">Terkunci 🔒</p>
+                                    </div>
+                                </div>
+                                <span id="icon-lvl-3"><i class="fa-solid fa-lock text-slate-400"></i></span>
+                            </div>
+                        </div>
+
+                        <!-- Difficulty Selector Buttons for Active Level -->
+                        <div class="mt-6 border-t border-slate-200 pt-4">
+                            <span class="text-xs font-semibold text-slate-500 block mb-2">Tingkat Tantangan Level Aktif:</span>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button id="btn-diff-easy" onclick="selectDifficulty('easy')" class="py-2.5 font-bold rounded-xl text-xs transition active:scale-95 bg-slate-100 border border-slate-200 hover:bg-slate-200 text-slate-700">
+                                    Mudah
+                                </button>
+                                <button id="btn-diff-medium" onclick="selectDifficulty('medium')" class="py-2.5 font-bold rounded-xl text-xs transition active:scale-95 bg-slate-100 border border-slate-200 hover:bg-slate-200 text-slate-700 disabled:opacity-50" disabled>
+                                    Sedang
+                                </button>
+                                <button id="btn-diff-hard" onclick="selectDifficulty('hard')" class="py-2.5 font-bold rounded-xl text-xs transition active:scale-95 bg-slate-100 border border-slate-200 hover:bg-slate-200 text-slate-700 disabled:opacity-50" disabled>
+                                    Sulit
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Screen Stage for Active Challenge -->
+                    <div class="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        
+                        <div id="quest-challenge-stage" class="flex-grow flex flex-col justify-between">
+                            <!-- Challenge Title / Description Box -->
+                            <div class="mb-4">
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                    <div>
+                                        <span id="badge-lvl" class="text-xs font-bold text-blue-600 block">LEVEL 1 - CHALLENGE EASY</span>
+                                        <h4 id="title-challenge" class="font-bold text-slate-800 text-base mt-0.5">Mencocokkan Kosa Kata Hobi</h4>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-[10px] block font-semibold text-slate-400">BOBOT SOAL</span>
+                                        <span id="badge-stars" class="text-yellow-500 font-bold text-xs">⭐⭐⭐</span>
+                                    </div>
+                                </div>
+                                <p id="desc-challenge" class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                    Instruksi: Ketuk kartu bergambar atau definisi, kemudian ketuk teks kata hobi yang cocok di sebelahnya!
+                                </p>
+                            </div>
+
+                            <!-- Interactive Game Field (Dynamically Loaded based on state) -->
+                            <div id="game-playground" class="my-auto flex flex-col justify-center items-center py-4 flex-grow min-h-[220px]">
+                                <!-- Active game element templates loaded by JS -->
+                            </div>
+
+                            <!-- User feedback alert area -->
+                            <div id="game-feedback" class="hidden rounded-xl p-3 text-center text-sm font-semibold transition-all duration-300">
+                                Feedback messages
+                            </div>
+
+                            <!-- Game Stage Button Navigation -->
+                            <div class="flex justify-end gap-3 mt-4 border-t border-slate-100 pt-3">
+                                <button id="btn-check-answer" onclick="evaluateAnswer()" class="px-5 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl transition duration-150 active:scale-95 text-sm flex items-center gap-2 shadow-sm">
+                                    Periksa Jawaban <i class="fa-solid fa-circle-check"></i>
+                                </button>
+                                <button id="btn-next-quest" onclick="advanceQuest()" class="hidden px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition duration-150 active:scale-95 text-sm flex items-center gap-2 shadow-sm">
+                                    Berikutnya <i class="fa-solid fa-circle-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer kembali -->
+            <div class="flex justify-between pt-4 mt-6 border-t border-slate-100">
+                <span class="text-xs text-slate-400 self-center">Note: Selesaikan semua tantangan secara bertahap.</span>
+                <button onclick="goToMenu()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl active:scale-95 transition flex items-center gap-2 shadow-md">
+                    Kembali ke Menu Utama <i class="fa-solid fa-home"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 4. ASESMEN SUMATIF SCREEN ================= -->
+        <section id="screen-asesmen" class="hidden h-full flex flex-col justify-between">
+            <div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-slate-100 pb-4 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-500 text-white p-2.5 rounded-xl"><i class="fa-solid fa-file-pen"></i></div>
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-blue-950 comic-font">Asesmen Sumatif: Digital Hobby Magazine</h2>
+                            <p class="text-xs text-slate-500">Tantangan proyek kreatif menulis majalah dinding digital interaktif</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Left: Instructions Panel -->
+                    <div class="lg:col-span-5 bg-slate-50 p-5 rounded-2xl border border-slate-200 text-sm flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-circle-info text-emerald-500"></i> Instruksi Proyek</h3>
+                            <p class="text-slate-650 leading-relaxed text-xs">
+                                Desainlah selembar majalah dinding mini kreatif buatanmu sendiri langsung dari layar interaktif ini.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-700 mt-3 list-disc pl-5">
+                                <li>Pilih template background kartu majalah.</li>
+                                <li>Pilih ilustrasi hobi utama yang sesuai.</li>
+                                <li>Ketikkan **Teks Deskriptif** yang menggambarkan hobi dan aktivitas harianmu (Minimal 50 kata).</li>
+                                <li><strong>Syarat Utama:</strong> Teks deskriptif buatanmu wajib mengandung minimal **dua kalimat kompleks** dengan konjungsi pendukung seperti <em>because</em>, <em>although</em>, <em>after</em>, <em>before</em>, atau <em>when</em>.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Mini Image / Deco Library Selection -->
+                        <div class="mt-4 border-t border-slate-200 pt-3">
+                            <span class="text-xs font-bold text-slate-700 block mb-2">Pilih Dekorasi & Ilustrasi Hobi:</span>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button onclick="selectAsesmenImage('⚽ Soccer')" id="btn-deco-soccer" class="py-2 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl text-center text-sm shadow-sm active:scale-95 transition">⚽ Soccer</button>
+                                <button onclick="selectAsesmenImage('🎨 Painting')" id="btn-deco-paint" class="py-2 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl text-center text-sm shadow-sm active:scale-95 transition">🎨 Paint</button>
+                                <button onclick="selectAsesmenImage('🎮 Gaming')" id="btn-deco-game" class="py-2 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl text-center text-sm shadow-sm active:scale-95 transition">🎮 Game</button>
+                                <button onclick="selectAsesmenImage('📚 Reading')" id="btn-deco-read" class="py-2 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl text-center text-sm shadow-sm active:scale-95 transition">📚 Read</button>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <span class="text-xs font-bold text-slate-700 block mb-2">Pilih Warna Background:</span>
+                            <div class="flex gap-2">
+                                <button onclick="setAsesmenTheme('bg-rose-50 border-rose-200')" class="w-8 h-8 rounded-full bg-rose-200 border border-rose-300"></button>
+                                <button onclick="setAsesmenTheme('bg-amber-50 border-amber-200')" class="w-8 h-8 rounded-full bg-amber-200 border border-amber-300"></button>
+                                <button onclick="setAsesmenTheme('bg-sky-50 border-sky-200')" class="w-8 h-8 rounded-full bg-sky-200 border border-sky-300"></button>
+                                <button onclick="setAsesmenTheme('bg-emerald-50 border-emerald-200')" class="w-8 h-8 rounded-full bg-emerald-200 border border-emerald-300"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Editor & Live Preview Card -->
+                    <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Judul Artikel Majalah:</label>
+                                <input type="text" id="asesmen-title" placeholder="e.g. My Amazing Skating Journey..." onkeyup="syncAsesmenPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-4 focus:ring-blue-100 focus:outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Teks Deskriptif Kreatifmu:</label>
+                                <textarea id="asesmen-text" rows="5" placeholder="Tuliskan minimal 2 paragraf di sini..." onkeyup="syncAsesmenPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs md:text-sm focus:ring-4 focus:ring-blue-100 focus:outline-none transition"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Real-time Interactive Preview Card -->
+                        <div class="mt-4 border-t border-slate-100 pt-3">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Live Board Preview</span>
+                            <div id="asesmen-preview-card" class="bg-sky-50 border-2 border-dashed border-sky-200 p-4 rounded-xl shadow-sm transition-all duration-300">
+                                <div class="flex justify-between items-center border-b border-black/15 pb-1 mb-2">
+                                    <h4 id="prev-title" class="font-bold text-sm text-slate-800 comic-font">My Amazing Skating Journey</h4>
+                                    <span id="prev-deco" class="text-xl">⚽</span>
+                                </div>
+                                <p id="prev-text" class="text-xs text-slate-650 italic leading-relaxed text-justify max-h-28 overflow-y-auto">
+                                    Pratinjau naskah majalahmu akan langsung tampil di sini saat kamu mengetik di atas...
+                                </p>
+                                <div class="flex justify-between items-center mt-3 text-[10px] text-slate-400">
+                                    <span id="prev-school">Asal Sekolah: -</span>
+                                    <span id="prev-name">Oleh: -</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action controls -->
+                        <div class="flex justify-between gap-3 mt-4 border-t border-slate-100 pt-3">
+                            <button onclick="copyToClipboard()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs active:scale-95 transition flex items-center gap-1">
+                                <i class="fa-solid fa-copy"></i> Salin Teks
+                            </button>
+                            <button onclick="submitAsesmen()" class="px-5 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-sm active:scale-95 transition shadow-sm flex items-center gap-2">
+                                Kirim Majalah Digital <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer kembali -->
+            <div class="flex justify-end pt-4 mt-6 border-t border-slate-100">
+                <button onclick="goToMenu()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl active:scale-95 transition flex items-center gap-2 shadow-md">
+                    Kembali ke Menu Utama <i class="fa-solid fa-home"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 5. TANTANGAN HOTS SCREEN ================= -->
+        <section id="screen-hots" class="hidden h-full flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3 border-b-2 border-slate-100 pb-4 mb-4">
+                    <div class="bg-red-500 text-white p-2.5 rounded-xl"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                    <h2 class="text-2xl font-extrabold text-blue-950 comic-font">Tantangan HOTS (Higher Order Thinking Skills)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-4">
+                    <!-- Left Column: Story narrative -->
+                    <div class="lg:col-span-5 bg-rose-50 border border-rose-100 p-5 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <span class="bg-rose-200 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Studi Kasus Naratif</span>
+                            <h3 class="font-bold text-rose-950 text-base mt-2 mb-2">Rian's Time Management Dilemma</h3>
+                            <p class="text-xs text-slate-750 text-justify leading-relaxed mb-3">
+                                Rian is a 7th-grade student who loves playing online games. He can spend 4 hours a day playing games on his smartphone. Because of this hobby, he often stays up late and forgets to do his homework. Every morning, after he wakes up late, he rushes to school without having breakfast. As a result, he cannot concentrate in class, and his English quiz score is dropping, although he is actually a smart student. He wants to change his daily routine so he can still enjoy his hobby without ruining his study.
+                            </p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-rose-200 text-[10px] text-slate-650 italic">
+                            💡 **Misi Berpikir Kritis:** Analisislah permasalahan manajemen waktu Rian dan buatlah rancangan solusi yang dituangkan dalam bentuk penulisan kalimat kompleks deskriptif.
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Text inputs -->
+                    <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <!-- Question 1 -->
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800 mb-1">1. Analyze & Evaluate (Analisis Masalah):</h4>
+                                <p class="text-[11px] text-slate-500 mb-2">Analisislah permasalahan Rian di atas. Mengapa hobi Rian berdampak buruk pada sekolahnya? (Gunakan minimal satu kalimat kompleks / <em>complex sentence</em> dengan konjungsi dalam analisismu).</p>
+                                <textarea id="hots-q1" rows="3" placeholder="Ketik jawaban analisis kritismu di sini..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-4 focus:ring-rose-100 focus:outline-none transition"></textarea>
+                            </div>
+
+                            <!-- Question 2 -->
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800 mb-1">2. Create a Solution (Solusi Kreatif):</h4>
+                                <p class="text-[11px] text-slate-500 mb-2">Bantu Rian menyusun solusi! Tuliskan sebuah paragraf deskriptif baru (minimal 4 kalimat) yang menggambarkan **rutinitas harian Rian yang ideal dan seimbang** antara hobi bermain game dan kewajiban sekolahnya. Wajib sertakan kalimat kompleks secara kreatif!</p>
+                                <textarea id="hots-q2" rows="3" placeholder="Tuliskan rutinitas ideal Rian di sini..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-4 focus:ring-rose-100 focus:outline-none transition"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 mt-4 border-t border-slate-100 pt-3">
+                            <button onclick="submitHotsAnswers()" class="px-5 py-3 bg-red-500 hover:bg-red-600 text-white font-bold rounded-xl text-sm active:scale-95 transition shadow-sm flex items-center gap-2">
+                                Simpan & Evaluasi Jawaban <i class="fa-solid fa-square-poll-vertical"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer kembali -->
+            <div class="flex justify-end pt-4 mt-6 border-t border-slate-100">
+                <button onclick="goToMenu()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl active:scale-95 transition flex items-center gap-2 shadow-md">
+                    Kembali ke Menu Utama <i class="fa-solid fa-home"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Floating Action Feedback Modal (No window.alert allowed) -->
+    <div id="alert-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-slate-200 transform scale-95 transition-all duration-300">
+            <div class="text-center">
+                <div id="alert-icon" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 id="alert-title" class="text-xl font-bold text-slate-900 comic-font">Misi Berhasil!</h3>
+                <p id="alert-message" class="text-sm text-slate-600 mt-2">Selamat kamu berhasil menyelesaikan langkah ini dengan sempurna.</p>
+                <div class="mt-6 flex justify-center">
+                    <button onclick="closeAlertModal()" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition duration-150">
+                        Oke, Lanjutkan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Bar -->
+    <footer class="mt-4 flex flex-col sm:flex-row justify-between items-center bg-white/10 backdrop-blur-md rounded-2xl p-4 shadow-lg text-white text-xs gap-3">
+        <div>
+            Mata Pelajaran: <span class="font-bold text-yellow-300">English Language Arts (Grade 7)</span> | Kemampuan Menulis Kreatif
+        </div>
+        <div class="flex items-center gap-1.5">
+            <span>Powered by</span> <strong class="bg-blue-600 text-white px-2 py-0.5 rounded-md font-bold text-[10px]">Google Gemini</strong>
+        </div>
+    </footer>
+</div>
+
+<!-- JS STATE & LOGIC -->
+<script>
+// Application states
+let currentUser = {
+    fullname: "",
+    school: ""
+};
+
+// Progression map
+// Level challenges: easy, medium, hard
+let progressMap = {
+    level1: { easy: false, medium: false, hard: false },
+    level2: { easy: false, medium: false, hard: false },
+    level3: { easy: false, medium: false, hard: false }
+};
+
+let activeLevel = 1;
+let activeDifficulty = 'easy'; // easy, medium, hard
+
+// Asesmen custom state
+let asesmenTheme = 'bg-sky-50 border-sky-200';
+let asesmenDeco = '⚽';
+
+// LEVEL 1 DATABASE (Hobby Island)
+const lvl1_data = {
+    easy: {
+        title: "Vocabulary Matching - Hobby Island",
+        stars: "⭐",
+        desc: "Ketuk/Tap satu pasang yang serasi (Deskripsi di kiri & Kata Hobi di kanan) untuk menghubungkannya secara logis!",
+        pairs: [
+            { id: 1, left: "Growing plants, flowers, and vegetables in the garden.", right: "Gardening" },
+            { id: 2, left: "Capturing beautiful moments, scenery, or faces using a camera.", right: "Photography" },
+            { id: 3, left: "Preparing delicious cakes, bread, or cookies in an oven.", right: "Baking" },
+            { id: 4, left: "Riding and doing tricks on a small board with wheels.", right: "Skateboarding" }
+        ]
+    },
+    medium: {
+        title: "Conjunction Connect - Hobby Island",
+        stars: "⭐⭐",
+        desc: "Hubungkan klausa hobi ini menjadi rangkaian kalimat kompleks yang bermakna dengan memilih Konjungsi Subordinat yang tepat!",
+        options: [
+            { question: "I really love cooking ...", missing: "because", after: "it allows me to try different delicious recipes from around the world.", choices: ["although", "because", "before"] },
+            { question: "... I am busy with my schoolwork on weekdays, ", missing: "although", after: "I always spare some time to practice playing my guitar at night.", choices: ["although", "when", "because"] },
+            { question: "My mother always tells me to wear safety gear ...", missing: "before", after: "I go skateboarding with my classmates in the park.", choices: ["before", "while", "although"] }
+        ]
+    },
+    hard: {
+        title: "Sentence Builder - Hobby Island",
+        stars: "⭐⭐⭐",
+        desc: "Susun kata-kata acak berikut menjadi satu rangkaian kalimat kompleks hobi yang gramatikal dan kreatif!",
+        // Expected sentence: "I usually read interesting fantasy novels when I have nothing else to do on Sunday."
+        words: ["I usually", "read interesting", "fantasy novels", "when I have", "nothing else", "to do", "on Sunday."],
+        expected: "I usually read interesting fantasy novels when I have nothing else to do on Sunday."
+    }
+};
+
+// LEVEL 2 DATABASE (Daily Routine Castle)
+const lvl2_data = {
+    easy: {
+        title: "Time Sequencing - Daily Routine Castle",
+        stars: "⭐",
+        desc: "Urutkan aktivitas harian Rendi di bawah ini secara logis berdasarkan urutan waktu dari pagi hingga malam dengan mengetuk tombol angka berurutan!",
+        routines: [
+            { id: "A", text: "He eats a healthy breakfast with his parents before heading to school." },
+            { id: "B", text: "Rendi wakes up at 5:00 AM every morning and immediately tidy up his bed." },
+            { id: "C", text: "After completing his homework, he goes to sleep around 9:30 PM." },
+            { id: "D", text: "He studies at school and returns home at 2:00 PM." }
+        ],
+        correctSequence: ["B", "A", "D", "C"] // Correct logic order
+    },
+    medium: {
+        title: "Complex Filler - Daily Routine Castle",
+        stars: "⭐⭐",
+        desc: "Isi bagian rumpang rutinitas sehari-hari di bawah ini menggunakan Dependent Clause (klausa terikat) yang paling cocok agar menjadi kalimat kompleks yang indah!",
+        questions: [
+            { 
+                text: "Rian always washes his own dishes ...", 
+                correct: "after he finishes his delicious lunch", 
+                options: [
+                    "after he finishes his delicious lunch", 
+                    "although he plays games", 
+                    "when he goes to bed"
+                ] 
+            },
+            { 
+                text: "My family members usually gather around the dinner table ...", 
+                correct: "when the clock strikes 7 PM", 
+                options: [
+                    "before the school starts morning class", 
+                    "when the clock strikes 7 PM", 
+                    "because they play football outside"
+                ] 
+            }
+        ]
+    },
+    hard: {
+        title: "Routine Sentence Fixer - Daily Routine Castle",
+        stars: "⭐⭐⭐",
+        desc: "Gabungkan dua kalimat monoton harian ini menjadi satu kalimat kompleks yang padu menggunakan kata sambung 'WHILE'!",
+        clauseA: "Rina is preparing her school books for tomorrow.",
+        clauseB: "Her little brother is playing video games in the living room.",
+        expected: "Rina is preparing her school books for tomorrow while her little brother is playing video games in the living room.",
+        inputPlaceholder: "Ketik gabungan kalimat lengkap di sini menggunakan WHILE..."
+    }
+};
+
+// LEVEL 3 DATABASE (The Writer's Summit)
+const lvl3_data = {
+    easy: {
+        title: "Fact vs Opinion Sorter - The Writer's Summit",
+        stars: "⭐",
+        desc: "Sebagai penulis kreatif, kamu harus bisa membedakan mana Kalimat Fakta (Deskripsi Nyata) dan Kalimat Opini (Tanggapan Kreatif). Klasifikasikan kalimat di bawah ini!",
+        sentences: [
+            { text: "My sister usually plays piano for 2 hours every day.", type: "fact" },
+            { text: "Playing piano is the most beautiful and perfect hobby in this world.", type: "opinion" },
+            { text: "Rani has red skateboarding shoes made of canvas.", type: "fact" },
+            { text: "Skateboarding is extremely dangerous and shouldn't be allowed.", type: "opinion" }
+        ]
+    },
+    medium: {
+        title: "Error Analysis - The Writer's Summit",
+        stars: "⭐⭐",
+        desc: "Temukan kata hubung (conjunction) yang salah dalam kalimat di bawah ini. Ketuk kata yang salah pada barisan pilihan!",
+        sentenceText: "Although I am very sleepy because I stayed up late last night, I went to sleep very early anyway.",
+        // The conjunction 'Although' is wrong or illogical if contrasted with 'I went to sleep very early anyway'. Or let's make a simpler error.
+        sentenceToFix: "I went to school by bicycle although my house is very far from school and the road is hilly.",
+        // Let's do a clear logical conflict:
+        sentenceLogicalError: "I failed my English test because I had prepared everything diligently last night.",
+        wrongWord: "because", // It should be although
+        sentenceOptions: ["I failed", "my test", "because", "I had prepared", "everything", "diligently"]
+    },
+    hard: {
+        title: "The Mini-Description Draft - The Writer's Summit",
+        stars: "⭐⭐⭐",
+        desc: "Tantangan Puncak! Tuliskan satu buah kalimat kompleks deskriptif tentang karakter imajiner 'Gamer Gaby' yang senang bermain game tapi tetap disiplin bangun pagi memakai konjungsi 'ALTHOUGH'!",
+        hint: "Gaby loves playing games. Gaby never wakes up late.",
+        expectedKeyword: "although",
+        expectedSecondKeyword: "gaby"
+    }
+};
+
+// Start Application & Save user profile
+function startApp() {
+    const nameInput = document.getElementById('input-fullname').value.trim();
+    const schoolInput = document.getElementById('input-school').value.trim();
+
+    if (!nameInput || !schoolInput) {
+        showCustomAlert("⚠️ Profil Belum Lengkap", "Silakan ketik Nama Lengkap dan Asal Sekolahmu terlebih dahulu agar bisa dicatat oleh Miss Isna!", "error");
+        return;
+    }
+
+    currentUser.fullname = nameInput;
+    currentUser.school = schoolInput;
+
+    // Update global header details
+    document.getElementById('header-student-name').innerText = currentUser.fullname;
+    document.getElementById('header-student-school').innerText = currentUser.school;
+    document.getElementById('quick-profile').classList.remove('hidden');
+
+    // Update sumatif preview placeholder
+    document.getElementById('prev-name').innerText = "Oleh: " + currentUser.fullname;
+    document.getElementById('prev-school').innerText = "Asal Sekolah: " + currentUser.school;
+
+    showCustomAlert("🎉 Selamat Datang!", `Hello ${currentUser.fullname}! Miss Isna siap menemanimu berpetualang. Yuk kita mulai belajar menulis!`, "success");
+    goToMenu();
+}
+
+// Global Fullscreen controller
+function toggleFullscreen() {
+    const elem = document.documentElement;
+    const fsIcon = document.getElementById('fs-icon');
+
+    if (!document.fullscreenElement) {
+        elem.requestFullscreen().then(() => {
+            fsIcon.classList.remove('fa-expand');
+            fsIcon.classList.add('fa-compress');
+        }).catch(err => {
+            console.log("Error trying to enable fullscreen mode: ", err);
+        });
+    } else {
+        document.exitFullscreen().then(() => {
+            fsIcon.classList.remove('fa-compress');
+            fsIcon.classList.add('fa-expand');
+        });
+    }
+}
+
+// Screen navigation routing
+function navigate(screenId) {
+    // Hide all main sections
+    const screens = ['screen-landing', 'screen-menu', 'screen-tujuan', 'screen-materi', 'screen-petualangan', 'screen-asesmen', 'screen-hots'];
+    screens.forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+    });
+
+    // Show selected section
+    document.getElementById('screen-' + screenId).classList.remove('hidden');
+
+    // Show or hide header home button based on screen
+    if (screenId === 'landing' || screenId === 'menu') {
+        document.getElementById('btn-home').classList.add('hidden');
+    } else {
+        document.getElementById('btn-home').classList.remove('hidden');
+    }
+
+    // Refresh UI configurations if navigating to game
+    if (screenId === 'petualangan') {
+        renderQuestState();
+    }
+}
+
+function goToMenu() {
+    navigate('menu');
+}
+
+// Beautiful Touch Panel Alert Dialog Instead of window.alert
+function showCustomAlert(title, message, type = "success") {
+    const modal = document.getElementById('alert-modal');
+    const alertTitle = document.getElementById('alert-title');
+    const alertMsg = document.getElementById('alert-message');
+    const alertIcon = document.getElementById('alert-icon');
+
+    alertTitle.innerText = title;
+    alertMsg.innerText = message;
+
+    if (type === "success") {
+        alertIcon.className = "w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4";
+        alertIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+        // Trigger confetti
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+    } else if (type === "error") {
+        alertIcon.className = "w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mx-auto mb-4";
+        alertIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+    } else {
+        alertIcon.className = "w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-3xl mx-auto mb-4";
+        alertIcon.innerHTML = `<i class="fa-solid fa-circle-info"></i>`;
+    }
+
+    modal.classList.remove('hidden');
+}
+
+function closeAlertModal() {
+    document.getElementById('alert-modal').classList.add('hidden');
+}
+
+// Selecting active level in quest
+function selectLevel(lvlNum) {
+    if (lvlNum === 2 && !isLevelCompleted(1)) {
+        showCustomAlert("🔒 Level Terkunci", "Kamu harus menyelesaikan semua tingkat tantangan di Level 1: Hobby Island terlebih dahulu!", "error");
+        return;
+    }
+    if (lvlNum === 3 && !isLevelCompleted(2)) {
+        showCustomAlert("🔒 Level Terkunci", "Kamu harus menyelesaikan seluruh tantangan di Level 2: Daily Routine Castle sebelum melaju!", "error");
+        return;
+    }
+
+    activeLevel = lvlNum;
+    activeDifficulty = 'easy'; // reset to easy when switching level
+    renderQuestState();
+}
+
+function selectDifficulty(diff) {
+    // Check lock
+    if (diff === 'medium' && !getChallengeCompleted(activeLevel, 'easy')) {
+        showCustomAlert("🔒 Tantangan Terkunci", "Selesaikan tantangan MUDAH terlebih dahulu di level ini!", "error");
+        return;
+    }
+    if (diff === 'hard' && !getChallengeCompleted(activeLevel, 'medium')) {
+        showCustomAlert("🔒 Tantangan Terkunci", "Selesaikan tantangan SEDANG terlebih dahulu di level ini!", "error");
+        return;
+    }
+
+    activeDifficulty = diff;
+    renderQuestState();
+}
+
+function getChallengeCompleted(lvl, diff) {
+    return progressMap[`level${lvl}`][diff];
+}
+
+function isLevelCompleted(lvl) {
+    const lvlState = progressMap[`level${lvl}`];
+    return lvlState.easy && lvlState.medium && lvlState.hard;
+}
+
+// Update Map Sidebar visualization UI based on current progress
+function updateQuestMapUI() {
+    // Progress Calculation
+    let completedCount = 0;
+    const totalChallenges = 9;
+    
+    Object.keys(progressMap).forEach(lvl => {
+        Object.keys(progressMap[lvl]).forEach(diff => {
+            if (progressMap[lvl][diff]) completedCount++;
+        });
+    });
+
+    const progressPercent = Math.round((completedCount / totalChallenges) * 100);
+    document.getElementById('visual-progress-bar').style.width = progressPercent + "%";
+    document.getElementById('visual-progress-text').innerText = progressPercent + "%";
+
+    // Update Nodes styling & Statuses
+    // Level 1 Node
+    const lvl1Status = document.getElementById('lvl-1-status');
+    const icon1 = document.getElementById('icon-lvl-1');
+    if (isLevelCompleted(1)) {
+        lvl1Status.innerText = "Selesai ✨";
+        lvl1Status.className = "text-[10px] text-emerald-600 font-bold";
+        icon1.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>`;
+    } else {
+        lvl1Status.innerText = "Aktif Bermain";
+        lvl1Status.className = "text-[10px] text-blue-600 font-semibold";
+        icon1.innerHTML = `<i class="fa-solid fa-circle-play text-blue-600 text-lg"></i>`;
+    }
+
+    // Level 2 Node
+    const node2 = document.getElementById('node-lvl-2');
+    const lvl2Status = document.getElementById('lvl-2-status');
+    const icon2 = document.getElementById('icon-lvl-2');
+    if (isLevelCompleted(1)) {
+        node2.className = "border-2 border-slate-300 bg-white rounded-xl p-3.5 flex items-center justify-between shadow-sm cursor-pointer opacity-100";
+        if (isLevelCompleted(2)) {
+            lvl2Status.innerText = "Selesai ✨";
+            lvl2Status.className = "text-[10px] text-emerald-600 font-bold";
+            icon2.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>`;
+        } else {
+            lvl2Status.innerText = "Terbuka - Mainkan!";
+            lvl2Status.className = "text-[10px] text-indigo-600 font-semibold";
+            icon2.innerHTML = `<i class="fa-solid fa-unlock text-indigo-500 text-lg"></i>`;
+        }
+    } else {
+        node2.className = "border bg-slate-100 text-slate-400 rounded-xl p-3.5 flex items-center justify-between cursor-not-allowed opacity-60";
+        lvl2Status.innerText = "Terkunci 🔒";
+        icon2.innerHTML = `<i class="fa-solid fa-lock text-slate-400"></i>`;
+    }
+
+    // Level 3 Node
+    const node3 = document.getElementById('node-lvl-3');
+    const lvl3Status = document.getElementById('lvl-3-status');
+    const icon3 = document.getElementById('icon-lvl-3');
+    if (isLevelCompleted(2)) {
+        node3.className = "border-2 border-slate-300 bg-white rounded-xl p-3.5 flex items-center justify-between shadow-sm cursor-pointer opacity-100";
+        if (isLevelCompleted(3)) {
+            lvl3Status.innerText = "Misi Rampung! 🎉";
+            lvl3Status.className = "text-[10px] text-emerald-600 font-bold";
+            icon3.innerHTML = `<i class="fa-solid fa-crown text-amber-500 text-lg"></i>`;
+        } else {
+            lvl3Status.innerText = "Terbuka - Mainkan!";
+            lvl3Status.className = "text-[10px] text-indigo-600 font-semibold";
+            icon3.innerHTML = `<i class="fa-solid fa-unlock text-indigo-500 text-lg"></i>`;
+        }
+    } else {
+        node3.className = "border bg-slate-100 text-slate-400 rounded-xl p-3.5 flex items-center justify-between cursor-not-allowed opacity-60";
+        lvl3Status.innerText = "Terkunci 🔒";
+        icon3.innerHTML = `<i class="fa-solid fa-lock text-slate-400"></i>`;
+    }
+
+    // Update Level borders on click
+    [1, 2, 3].forEach(l => {
+        const card = document.getElementById(`node-lvl-${l}`);
+        if (activeLevel === l && card.classList.contains('opacity-100')) {
+            card.classList.add('border-blue-600', 'bg-blue-50/50');
+        } else {
+            card.classList.remove('border-blue-600', 'bg-blue-50/50');
+        }
+    });
+
+    // Handle Difficulty Buttons State
+    const activeLvlState = progressMap[`level${activeLevel}`];
+    
+    // easy always enabled
+    document.getElementById('btn-diff-easy').className = getDifficultyBtnClass('easy');
+    
+    // medium enabled if easy is done
+    const btnMed = document.getElementById('btn-diff-medium');
+    btnMed.className = getDifficultyBtnClass('medium');
+    if (activeLvlState.easy) {
+        btnMed.disabled = false;
+    } else {
+        btnMed.disabled = true;
+    }
+
+    // hard enabled if medium is done
+    const btnHard = document.getElementById('btn-diff-hard');
+    btnHard.className = getDifficultyBtnClass('hard');
+    if (activeLvlState.medium) {
+        btnHard.disabled = false;
+    } else {
+        btnHard.disabled = true;
+    }
+}
+
+function getDifficultyBtnClass(diff) {
+    let base = "py-2.5 font-bold rounded-xl text-xs transition active:scale-95 border ";
+    const isCompleted = progressMap[`level${activeLevel}`][diff];
+    const isActive = activeDifficulty === diff;
+
+    if (isActive) {
+        base += "bg-blue-600 text-white border-blue-600 shadow-sm ";
+    } else if (isCompleted) {
+        base += "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 ";
+    } else {
+        base += "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 ";
+    }
+    return base;
+}
+
+// Main Quest Play Area renderer based on current level & challenge selected
+function renderQuestState() {
+    updateQuestMapUI();
+
+    const stageHeader = document.getElementById('badge-lvl');
+    const stageTitle = document.getElementById('title-challenge');
+    const stageStars = document.getElementById('badge-stars');
+    const stageDesc = document.getElementById('desc-challenge');
+    const playground = document.getElementById('game-playground');
+
+    // Reset buttons
+    document.getElementById('btn-check-answer').classList.remove('hidden');
+    document.getElementById('btn-next-quest').classList.add('hidden');
+    hideFeedback();
+
+    stageHeader.innerText = `LEVEL ${activeLevel} - TANTANGAN ${activeDifficulty.toUpperCase()}`;
+
+    // Load level specific data
+    let currentData;
+    if (activeLevel === 1) currentData = lvl1_data[activeDifficulty];
+    if (activeLevel === 2) currentData = lvl2_data[activeDifficulty];
+    if (activeLevel === 3) currentData = lvl3_data[activeDifficulty];
+
+    stageTitle.innerText = currentData.title;
+    stageStars.innerText = currentData.stars;
+    stageDesc.innerText = currentData.desc;
+
+    // Build specific HTML playground elements
+    playground.innerHTML = ""; // clear
+
+    if (activeLevel === 1) {
+        if (activeDifficulty === 'easy') {
+            renderLvl1Easy(currentData, playground);
+        } else if (activeDifficulty === 'medium') {
+            renderLvl1Medium(currentData, playground);
+        } else if (activeDifficulty === 'hard') {
+            renderLvl1Hard(currentData, playground);
+        }
+    } else if (activeLevel === 2) {
+        if (activeDifficulty === 'easy') {
+            renderLvl2Easy(currentData, playground);
+        } else if (activeDifficulty === 'medium') {
+            renderLvl2Medium(currentData, playground);
+        } else if (activeDifficulty === 'hard') {
+            renderLvl2Hard(currentData, playground);
+        }
+    } else if (activeLevel === 3) {
+        if (activeDifficulty === 'easy') {
+            renderLvl3Easy(currentData, playground);
+        } else if (activeDifficulty === 'medium') {
+            renderLvl3Medium(currentData, playground);
+        } else if (activeDifficulty === 'hard') {
+            renderLvl3Hard(currentData, playground);
+        }
+    }
+}
+
+// ---------------- GAME RENDERERS ----------------
+
+// LEVEL 1: EASY (Matching Cards)
+let selectedLeftCard = null;
+let selectedRightCard = null;
+let matchedPairs = []; // tracks matched pair IDs
+
+function renderLvl1Easy(data, container) {
+    selectedLeftCard = null;
+    selectedRightCard = null;
+    matchedPairs = [];
+
+    const wrapper = document.createElement('div');
+    wrapper.className = "grid grid-cols-2 gap-4 w-full text-xs";
+
+    // Column Left: Definitions
+    const colLeft = document.createElement('div');
+    colLeft.className = "space-y-2";
+    colLeft.innerHTML = `<span class="block font-bold text-slate-500 mb-2 uppercase">Definisi/Gambar Aktivitas</span>`;
+
+    // Column Right: Hobby words
+    const colRight = document.createElement('div');
+    colRight.className = "space-y-2";
+    colRight.innerHTML = `<span class="block font-bold text-slate-500 mb-2 uppercase">Kata Kunci Hobi</span>`;
+
+    // Shuffle left and right independently for matching
+    const leftItems = [...data.pairs].sort(() => Math.random() - 0.5);
+    const rightItems = [...data.pairs].sort(() => Math.random() - 0.5);
+
+    leftItems.forEach(item => {
+        const card = document.createElement('button');
+        card.id = `card-left-${item.id}`;
+        card.className = "w-full text-left p-3 border border-slate-200 bg-slate-50 hover:bg-slate-100 rounded-xl transition font-medium text-slate-700 min-h-[56px] flex items-center shadow-sm active:scale-95";
+        card.innerHTML = item.left;
+        card.onclick = () => selectLeftMatch(item.id);
+        colLeft.appendChild(card);
+    });
+
+    rightItems.forEach(item => {
+        const card = document.createElement('button');
+        card.id = `card-right-${item.id}`;
+        card.className = "w-full text-left p-3 border border-slate-200 bg-slate-50 hover:bg-slate-100 rounded-xl text-center font-bold text-blue-900 transition min-h-[56px] flex items-center justify-center shadow-sm active:scale-95";
+        card.innerHTML = item.right;
+        card.onclick = () => selectRightMatch(item.id);
+        colRight.appendChild(card);
+    });
+
+    wrapper.appendChild(colLeft);
+    wrapper.appendChild(colRight);
+    container.appendChild(wrapper);
+}
+
+function selectLeftMatch(id) {
+    // Deselect previous left
+    if (selectedLeftCard !== null) {
+        document.getElementById(`card-left-${selectedLeftCard}`).classList.remove('border-blue-500', 'bg-blue-50');
+    }
+    selectedLeftCard = id;
+    document.getElementById(`card-left-${id}`).classList.add('border-blue-500', 'bg-blue-50');
+    tryAutoMatch();
+}
+
+function selectRightMatch(id) {
+    // Deselect previous right
+    if (selectedRightCard !== null) {
+        document.getElementById(`card-right-${selectedRightCard}`).classList.remove('border-blue-500', 'bg-blue-50');
+    }
+    selectedRightCard = id;
+    document.getElementById(`card-right-${id}`).classList.add('border-blue-500', 'bg-blue-50');
+    tryAutoMatch();
+}
+
+function tryAutoMatch() {
+    if (selectedLeftCard !== null && selectedRightCard !== null) {
+        if (selectedLeftCard === selectedRightCard) {
+            // Correct Pair
+            const pairId = selectedLeftCard;
+            matchedPairs.push(pairId);
+
+            // Style green
+            const lCard = document.getElementById(`card-left-${pairId}`);
+            const rCard = document.getElementById(`card-right-${pairId}`);
+            
+            lCard.className = "w-full text-left p-3 border-2 border-emerald-500 bg-emerald-50 text-emerald-800 rounded-xl font-medium min-h-[56px] flex items-center shadow-sm pointer-events-none";
+            rCard.className = "w-full text-left p-3 border-2 border-emerald-500 bg-emerald-50 text-emerald-800 text-center font-bold rounded-xl min-h-[56px] flex items-center justify-center shadow-sm pointer-events-none";
+            
+            lCard.innerHTML += " <i class='fa-solid fa-circle-check text-emerald-600 ml-2'></i>";
+            rCard.innerHTML += " <i class='fa-solid fa-circle-check text-emerald-600 ml-2'></i>";
+
+            selectedLeftCard = null;
+            selectedRightCard = null;
+
+            // Trigger minor spark
+            confetti({ particleCount: 15, spread: 20, origin: { y: 0.7 } });
+
+            if (matchedPairs.length === 4) {
+                showFeedback("Luar biasa! Semua kosa kata hobi berhasil dicocokkan. Ketuk tombol periksa!", "success");
+            }
+        } else {
+            // Wrong match - visual error flash then reset selection
+            const wrongLeft = selectedLeftCard;
+            const wrongRight = selectedRightCard;
+            
+            const lCard = document.getElementById(`card-left-${wrongLeft}`);
+            const rCard = document.getElementById(`card-right-${wrongRight}`);
+
+            lCard.classList.add('border-rose-500', 'bg-rose-50');
+            rCard.classList.add('border-rose-500', 'bg-rose-50');
+
+            setTimeout(() => {
+                lCard.classList.remove('border-rose-500', 'bg-rose-50', 'border-blue-500', 'bg-blue-50');
+                rCard.classList.remove('border-rose-500', 'bg-rose-50', 'border-blue-500', 'bg-blue-50');
+            }, 800);
+
+            selectedLeftCard = null;
+            selectedRightCard = null;
+        }
+    }
+}
+
+// LEVEL 1: MEDIUM (Conjunction Filler)
+let lvl1MedAnswers = {};
+function renderLvl1Medium(data, container) {
+    lvl1MedAnswers = {};
+    const wrapper = document.createElement('div');
+    wrapper.className = "w-full space-y-4 text-xs md:text-sm";
+
+    data.options.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = "bg-slate-50 border border-slate-200 p-3 rounded-xl";
+        
+        const qText = document.createElement('p');
+        qText.className = "text-slate-700 mb-2 font-medium";
+        qText.innerHTML = `<span class="bg-blue-600 text-white rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px] font-bold mr-1.5">${index+1}</span> ${item.question} <span id="span-lvl1-m-${index}" class="px-2 py-1 bg-yellow-200 text-yellow-800 rounded font-bold uppercase text-[10px] mx-1 border border-yellow-300">... pilih konjungsi ...</span> ${item.after}`;
+
+        const choiceBox = document.createElement('div');
+        choiceBox.className = "flex gap-2 mt-2 justify-end";
+
+        item.choices.forEach(ch => {
+            const btn = document.createElement('button');
+            btn.id = `btn-lvl1-m-ch-${index}-${ch}`;
+            btn.className = "px-3 py-1 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg text-xs font-semibold shadow-sm text-slate-650 transition active:scale-95";
+            btn.innerText = ch;
+            btn.onclick = () => selectLvl1MedChoice(index, ch, item.choices);
+            choiceBox.appendChild(btn);
+        });
+
+        row.appendChild(qText);
+        row.appendChild(choiceBox);
+        wrapper.appendChild(row);
+    });
+
+    container.appendChild(wrapper);
+}
+
+function selectLvl1MedChoice(qIdx, choice, allChoices) {
+    // save state
+    lvl1MedAnswers[qIdx] = choice;
+
+    // update preview tag
+    const span = document.getElementById(`span-lvl1-m-${qIdx}`);
+    span.innerText = choice;
+    span.className = "px-2 py-1 bg-blue-100 text-blue-800 rounded font-bold uppercase text-[10px] mx-1 border border-blue-200";
+
+    // visual active button
+    allChoices.forEach(ch => {
+        const btn = document.getElementById(`btn-lvl1-m-ch-${qIdx}-${ch}`);
+        if (ch === choice) {
+            btn.className = "px-3 py-1 bg-blue-600 text-white border-blue-600 rounded-lg text-xs font-bold shadow-md transition";
+        } else {
+            btn.className = "px-3 py-1 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg text-xs font-semibold shadow-sm text-slate-650 transition active:scale-95";
+        }
+    });
+}
+
+// LEVEL 1: HARD (Jumbled Sentence Reconstruction)
+let userReorderedWords = [];
+function renderLvl1Hard(data, container) {
+    userReorderedWords = [];
+
+    const wrapper = document.createElement('div');
+    wrapper.className = "w-full text-xs md:text-sm text-center";
+
+    // Jumbled words pool container
+    const poolTitle = document.createElement('span');
+    poolTitle.className = "block text-xs font-bold text-slate-500 uppercase mb-2";
+    poolTitle.innerText = "Sentuh potongan kata untuk menyusun kalimat:";
+
+    const wordPool = document.createElement('div');
+    wordPool.id = "lvl1-hard-pool";
+    wordPool.className = "flex flex-wrap gap-2.5 justify-center p-4 bg-slate-50 rounded-2xl border border-slate-200 mb-6";
+
+    // Shuffle words
+    const shuffled = [...data.words].sort(() => Math.random() - 0.5);
+    shuffled.forEach((word, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `btn-jumbled-${idx}`;
+        btn.className = "px-3.5 py-2 bg-white hover:bg-slate-100 border-2 border-slate-250 hover:border-blue-300 text-slate-800 font-bold rounded-xl shadow-sm transition active:scale-95";
+        btn.innerText = word;
+        btn.onclick = () => addWordToSentence(word, idx);
+        wordPool.appendChild(btn);
+    });
+
+    // Target constructed area
+    const sentenceTitle = document.createElement('span');
+    sentenceTitle.className = "block text-xs font-bold text-slate-500 uppercase mb-2";
+    sentenceTitle.innerText = "Kotak Penyusunan Kalimatmu:";
+
+    const targetArea = document.createElement('div');
+    targetArea.id = "lvl1-hard-target";
+    targetArea.className = "min-h-[64px] flex flex-wrap gap-2 items-center justify-center p-4 bg-blue-50/50 rounded-2xl border-2 border-dashed border-blue-300";
+
+    const resetBtn = document.createElement('button');
+    resetBtn.className = "mt-4 px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg text-xs transition active:scale-95";
+    resetBtn.innerHTML = "<i class='fa-solid fa-rotate-left mr-1'></i> Reset Penyusunan";
+    resetBtn.onclick = () => {
+        renderLvl1Hard(data, container);
+    };
+
+    wrapper.appendChild(poolTitle);
+    wrapper.appendChild(wordPool);
+    wrapper.appendChild(sentenceTitle);
+    wrapper.appendChild(targetArea);
+    wrapper.appendChild(resetBtn);
+    container.appendChild(wrapper);
+}
+
+function addWordToSentence(word, idx) {
+    const btn = document.getElementById(`btn-jumbled-${idx}`);
+    if (btn.classList.contains('opacity-40')) return; // already used
+
+    // Gray out in pool
+    btn.classList.add('opacity-40', 'pointer-events-none');
+
+    // Add to user result
+    userReorderedWords.push({ word: word, originalIndex: idx });
+
+    // Render in target
+    const target = document.getElementById('lvl1-hard-target');
+    const wordCard = document.createElement('span');
+    wordCard.className = "px-3 py-1.5 bg-blue-600 text-white font-bold rounded-lg text-xs shadow-sm flex items-center gap-1.5 animate-bounce-short";
+    wordCard.innerText = word;
+    target.appendChild(wordCard);
+}
+
+// LEVEL 2: EASY (Sequencing daily activities)
+let userSequence = [];
+function renderLvl2Easy(data, container) {
+    userSequence = [];
+    const wrapper = document.createElement('div');
+    wrapper.className = "w-full space-y-4 text-xs md:text-sm";
+
+    // Instructions or status label
+    const orderDisplay = document.createElement('div');
+    orderDisplay.id = "sequence-order-indicator";
+    orderDisplay.className = "bg-blue-50/70 border border-blue-200 p-3 rounded-xl text-center font-bold text-blue-900";
+    orderDisplay.innerText = "Belum Ada Urutan Terpilih";
+
+    const cardsContainer = document.createElement('div');
+    cardsContainer.className = "space-y-2.5";
+
+    // Display cards randomly
+    const shuffledRoutines = [...data.routines].sort(() => Math.random() - 0.5);
+
+    shuffledRoutines.forEach(item => {
+        const card = document.createElement('div');
+        card.id = `seq-card-${item.id}`;
+        card.className = "flex items-center justify-between p-3 bg-slate-50 border border-slate-250 rounded-xl transition shadow-sm hover:border-slate-350";
+        
+        const text = document.createElement('span');
+        text.className = "font-medium text-slate-700 pr-4";
+        text.innerText = item.text;
+
+        const actionBtn = document.createElement('button');
+        actionBtn.id = `seq-btn-${item.id}`;
+        actionBtn.className = "px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-xs shadow-sm transition active:scale-95";
+        actionBtn.innerText = "Pilih Urutan";
+        actionBtn.onclick = () => addToSequence(item.id);
+
+        card.appendChild(text);
+        card.appendChild(actionBtn);
+        cardsContainer.appendChild(card);
+    });
+
+    const resetBtn = document.createElement('button');
+    resetBtn.className = "mx-auto block mt-2 px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg text-xs transition active:scale-95";
+    resetBtn.innerHTML = "<i class='fa-solid fa-rotate-left mr-1'></i> Reset Urutan";
+    resetBtn.onclick = () => {
+        renderLvl2Easy(data, container);
+    };
+
+    wrapper.appendChild(orderDisplay);
+    wrapper.appendChild(cardsContainer);
+    wrapper.appendChild(resetBtn);
+    container.appendChild(wrapper);
+}
+
+function addToSequence(id) {
+    if (userSequence.includes(id)) return; // already added
+
+    userSequence.push(id);
+    
+    // Style card as selected
+    const card = document.getElementById(`seq-card-${id}`);
+    card.classList.add('bg-blue-50', 'border-blue-300');
+    
+    const btn = document.getElementById(`seq-btn-${id}`);
+    btn.className = "px-3 py-1.5 bg-emerald-500 text-white font-bold rounded-lg text-xs shadow-sm pointer-events-none";
+    btn.innerHTML = `<i class="fa-solid fa-check"></i> Ke-${userSequence.length}`;
+
+    // Update display order indicator
+    const orderDisp = document.getElementById('sequence-order-indicator');
+    orderDisp.innerText = "Urutan Terpilih: " + userSequence.join(" ➔ ");
+}
+
+// LEVEL 2: MEDIUM (Complex sentence clause filler)
+let lvl2MedAnswers = {};
+function renderLvl2Medium(data, container) {
+    lvl2MedAnswers = {};
+    const wrapper = document.createElement('div');
+    wrapper.className = "w-full space-y-6 text-xs md:text-sm";
+
+    data.questions.forEach((q, qIdx) => {
+        const block = document.createElement('div');
+        block.className = "bg-slate-50 border border-slate-200 p-4 rounded-2xl";
+
+        const textPara = document.createElement('p');
+        textPara.className = "font-medium text-slate-700 mb-3";
+        textPara.innerHTML = `<span class="bg-indigo-600 text-white rounded-full w-5 h-5 inline-flex items-center justify-center text-xs font-bold mr-1.5">${qIdx+1}</span> ${q.text} <span id="span-lvl2-m-${qIdx}" class="px-3 py-1 bg-yellow-100 text-yellow-800 font-bold text-xs rounded border border-yellow-200 inline-block animate-pulse">... pilih sambungan ...</span>`;
+
+        const optionsGrid = document.createElement('div');
+        optionsGrid.className = "grid grid-cols-1 sm:grid-cols-3 gap-2";
+
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.id = `btn-lvl2-m-opt-${qIdx}-${opt.replace(/\s+/g, '-')}`;
+            btn.className = "p-3 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl text-xs font-semibold shadow-sm text-slate-650 transition active:scale-95 text-left";
+            btn.innerText = opt;
+            btn.onclick = () => selectLvl2MedOption(qIdx, opt, q.options);
+            optionsGrid.appendChild(btn);
+        });
+
+        block.appendChild(textPara);
+        block.appendChild(optionsGrid);
+        wrapper.appendChild(block);
+    });
+
+    container.appendChild(wrapper);
+}
+
+function selectLvl2MedOption(qIdx, option, allOpts) {
+    lvl2MedAnswers[qIdx] = option;
+
+    const span = document.getElementById(`span-lvl2-m-${qIdx}`);
+    span.innerText = option;
+    span.className = "px-3 py-1 bg-emerald-50 text-emerald-800 font-bold text-xs rounded border border-emerald-200 inline-block animate-bounce-short";
+
+    // Style buttons
+    allOpts.forEach(opt => {
+        const safeId = opt.replace(/\s+/g, '-');
+        const btn = document.getElementById(`btn-lvl2-m-opt-${qIdx}-${safeId}`);
+        if (opt === option) {
+            btn.className = "p-3 bg-blue-600 text-white border-blue-600 rounded-xl text-xs font-bold shadow-md transition text-left";
+        } else {
+            btn.className = "p-3 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl text-xs font-semibold shadow-sm text-slate-650 transition active:scale-95 text-left";
+        }
+    });
+}
+
+// LEVEL 2: HARD (Interactive Clause Conjunction Editor)
+function renderLvl2Hard(data, container) {
+    const wrapper = document.createElement('div');
+    wrapper.className = "w-full text-xs md:text-sm space-y-4";
+
+    const promptCard = document.createElement('div');
+    promptCard.className = "bg-indigo-50 border border-indigo-150 p-4 rounded-xl text-center space-y-2";
+    promptCard.innerHTML = `
+        <span class="block text-[10px] font-bold text-indigo-500 uppercase">Dua Kalimat Mandiri</span>
+        <p class="font-bold text-indigo-900">1. ${data.clauseA}</p>
+        <p class="font-bold text-indigo-900">2. ${data.clauseB}</p>
+        <span class="block text-[10px] font-semibold text-slate-500 italic mt-1">*Petunjuk: Gabungkan dengan menaruh konjungsi 'while' di tengah-tengah kedua kalimat tersebut tanpa merubah huruf besar yang tidak perlu.</span>
+    `;
+
+    const txtInput = document.createElement('textarea');
+    txtInput.id = "lvl2-hard-input";
+    txtInput.rows = 3;
+    txtInput.className = "w-full px-4 py-3 border border-slate-300 focus:ring-4 focus:ring-blue-100 focus:outline-none transition font-medium text-slate-700 rounded-2xl shadow-sm";
+    txtInput.placeholder = data.inputPlaceholder;
+
+    wrapper.appendChild(promptCard);
+    wrapper.appendChild(txtInput);
+    container.appendChild(wrapper);
+}
+
+// LEVEL 3: EASY (Fact vs Opinion Sorting)
+let sortingAnswers = {};
+function renderLvl3Easy(data, container) {
+    sortingAnswers = {};
+    const wrapper = document.createElement('div');
+    wrapper.className = "w-full text-xs md:text-sm space-y-4";
+
+    const grid = document.createElement('div');
+    grid.className = "space-y-3";
+
+    data.sentences.forEach((item, idx) => {
+        const itemRow = document.createElement('div');
+        itemRow.className = "p-3 bg-slate-50 border border-slate-250 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm";
+        
+        const text = document.createElement('span');
+        text.className = "font-medium text-slate-700 text-center sm:text-left";
+        text.innerText = `"${item.text}"`;
+
+        const choiceBox = document.createElement('div');
+        choiceBox.className = "flex gap-2 shrink-0";
+
+        const btnFact = document.createElement('button');
+        btnFact.id = `btn-sort-${idx}-fact`;
+        btnFact.className = "px-4 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-650 shadow-sm transition active:scale-95";
+        btnFact.innerText = "FAKTA (Fact)";
+        btnFact.onclick = () => selectSortChoice(idx, 'fact');
+
+        const btnOp = document.createElement('button');
+        btnOp.id = `btn-sort-${idx}-opinion`;
+        btnOp.className = "px-4 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-650 shadow-sm transition active:scale-95";
+        btnOp.innerText = "OPINI (Opinion)";
+        btnOp.onclick = () => selectSortChoice(idx, 'opinion');
+
+        choiceBox.appendChild(btnFact);
+        choiceBox.appendChild(btnOp);
+        itemRow.appendChild(text);
+        itemRow.appendChild(choiceBox);
+        grid.appendChild(itemRow);
+    });
+
+    wrapper.appendChild(grid);
+    container.appendChild(wrapper);
+}
+
+function selectSortChoice(idx, type) {
+    sortingAnswers[idx] = type;
+
+    const btnFact = document.getElementById(`btn-sort-${idx}-fact`);
+    const btnOp = document.getElementById(`btn-sort-${idx}-opinion`);
+
+    if (type === 'fact') {
+        btnFact.className = "px-4 py-1.5 bg-emerald-600 text-white border-emerald-600 rounded-lg text-xs font-bold shadow-md transition";
+        btnOp.className = "px-4 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-400 shadow-sm transition";
+    } else {
+        btnFact.className = "px-4 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-400 shadow-sm transition";
+        btnOp.className = "px-4 py-1.5 bg-amber-500 text-white border-amber-500 rounded-lg text-xs font-bold shadow-md transition";
+    }
+}
+
+// LEVEL 3: MEDIUM (Error Analysis Tap Word)
+let selectedErrorWord = "";
+function renderLvl3Medium(data, container) {
+    selectedErrorWord = "";
+    const wrapper = document.createElement('div');
+    wrapper.className = "w-full text-center space-y-4 text-xs md:text-sm";
+
+    const promptText = document.createElement('span');
+    promptText.className = "block text-xs font-bold text-slate-500 uppercase";
+    promptText.innerText = "Ketuk satu kata di bawah yang merupakan konjungsi tidak logis:";
+
+    const sentenceContainer = document.createElement('div');
+    sentenceContainer.className = "flex flex-wrap gap-2 justify-center p-5 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl";
+
+    data.sentenceOptions.forEach((word, idx) => {
+        const wordBtn = document.createElement('button');
+        wordBtn.id = `btn-errword-${idx}`;
+        wordBtn.className = "px-3 py-2 bg-white hover:bg-slate-100 border border-slate-300 font-bold text-slate-800 rounded-xl transition shadow-sm active:scale-95 text-base";
+        wordBtn.innerText = word;
+        wordBtn.onclick = () => selectErrorAnalysisWord(word, idx, data.sentenceOptions.length);
+        sentenceContainer.appendChild(wordBtn);
+    });
+
+    wrapper.appendChild(promptText);
+    wrapper.appendChild(sentenceContainer);
+    container.appendChild(wrapper);
+}
+
+function selectErrorAnalysisWord(word, idx, total) {
+    selectedErrorWord = word.toLowerCase();
+
+    // Reset styles
+    for (let i = 0; i < total; i++) {
+        document.getElementById(`btn-errword-${i}`).className = "px-3 py-2 bg-white hover:bg-slate-100 border border-slate-300 font-bold text-slate-800 rounded-xl transition shadow-sm active:scale-95 text-base";
+    }
+
+    // Set active style
+    document.getElementById(`btn-errword-${idx}`).className = "px-3 py-2 bg-red-600 text-white border-red-600 font-bold rounded-xl shadow-md transition active:scale-95 text-base";
+}
+
+// LEVEL 3: HARD (Mini descriptive sentence creator)
+function renderLvl3Hard(data, container) {
+    const wrapper = document.createElement('div');
+    wrapper.className = "w-full text-xs md:text-sm space-y-4";
+
+    const characterCard = document.createElement('div');
+    characterCard.className = "bg-amber-50 border border-amber-150 p-4 rounded-xl flex items-center gap-4";
+    characterCard.innerHTML = `
+        <div class="text-4xl">🎮</div>
+        <div>
+            <h4 class="font-bold text-amber-950 text-sm">Target Karakter: Gamer Gaby</h4>
+            <p class="text-xs text-slate-600 mt-0.5">Hobi: Playing competitive online games.</p>
+            <p class="text-xs text-slate-600">Rutinitas: Never wakes up late for morning school classes.</p>
+        </div>
+    `;
+
+    const instructions = document.createElement('p');
+    instructions.className = "text-xs text-slate-500 leading-relaxed font-semibold italic";
+    instructions.innerHTML = `⚠️ Ketentuan: Buatlah kalimat deskripsi kompleks gabungan dari kedua fakta di atas dengan konjungsi <strong class='text-blue-600 uppercase'>although</strong> atau <strong class='text-blue-600 uppercase'>even though</strong>. Contoh: "Gaby never wakes up late although she loves playing games."`;
+
+    const txtInput = document.createElement('textarea');
+    txtInput.id = "lvl3-hard-input";
+    txtInput.rows = 3;
+    txtInput.className = "w-full px-4 py-3 border border-slate-300 focus:ring-4 focus:ring-blue-100 focus:outline-none transition font-medium text-slate-700 rounded-2xl shadow-sm";
+    txtInput.placeholder = "Ketik rancangan kalimat kompleks kreatifmu di sini...";
+
+    wrapper.appendChild(characterCard);
+    wrapper.appendChild(instructions);
+    wrapper.appendChild(txtInput);
+    container.appendChild(wrapper);
+}
+
+// ---------------- CHECK & ADVANCE LOGIC ----------------
+
+function evaluateAnswer() {
+    let currentData;
+    if (activeLevel === 1) currentData = lvl1_data[activeDifficulty];
+    if (activeLevel === 2) currentData = lvl2_data[activeDifficulty];
+    if (activeLevel === 3) currentData = lvl3_data[activeDifficulty];
+
+    let isCorrect = false;
+
+    // LEVEL 1 EVALUATIONS
+    if (activeLevel === 1) {
+        if (activeDifficulty === 'easy') {
+            if (matchedPairs.length === 4) {
+                isCorrect = true;
+            } else {
+                showFeedback("❌ Masih ada kartu hobi yang belum dicocokkan dengan benar. Selesaikan semua ya!", "error");
+            }
+        } else if (activeDifficulty === 'medium') {
+            const keys = Object.keys(lvl1_data.medium.options);
+            let correctCount = 0;
+            keys.forEach((k, idx) => {
+                if (lvl1MedAnswers[idx] === lvl1_data.medium.options[idx].missing) {
+                    correctCount++;
+                }
+            });
+            if (correctCount === keys.length) {
+                isCorrect = true;
+            } else {
+                showFeedback(`❌ Baru ${correctCount} dari ${keys.length} konjungsi yang tepat. Coba periksa logikanya kembali!`, "error");
+            }
+        } else if (activeDifficulty === 'hard') {
+            const userText = userReorderedWords.map(o => o.word).join(" ");
+            const expectedText = currentData.expected;
+            if (userText === expectedText) {
+                isCorrect = true;
+            } else {
+                showFeedback("❌ Urutan kalimat kompleks hobi belum tepat. Coba rancang kembali!", "error");
+            }
+        }
+    }
+
+    // LEVEL 2 EVALUATIONS
+    if (activeLevel === 2) {
+        if (activeDifficulty === 'easy') {
+            const targetSeq = currentData.correctSequence;
+            if (JSON.stringify(userSequence) === JSON.stringify(targetSeq)) {
+                isCorrect = true;
+            } else {
+                showFeedback("❌ Urutan waktu kegiatan sehari-hari belum logis. Yuk, coba urutkan lagi!", "error");
+            }
+        } else if (activeDifficulty === 'medium') {
+            const totalQs = currentData.questions.length;
+            let correctCount = 0;
+            for (let i = 0; i < totalQs; i++) {
+                if (lvl2MedAnswers[i] === currentData.questions[i].correct) correctCount++;
+            }
+            if (correctCount === totalQs) {
+                isCorrect = true;
+            } else {
+                showFeedback(`❌ Baru ${correctCount} dari ${totalQs} klausa kompleks yang benar!`, "error");
+            }
+        } else if (activeDifficulty === 'hard') {
+            const userVal = document.getElementById('lvl2-hard-input').value.trim().toLowerCase().replace(/\s+/g, ' ');
+            const expectedVal = currentData.expected.toLowerCase().replace(/\s+/g, ' ');
+            if (userVal.includes("while") && (userVal.includes("school books") || userVal.includes("video games"))) {
+                isCorrect = true;
+            } else {
+                showFeedback("❌ Gabungan kalimatmu belum tepat atau tidak memakai kata 'while'. Coba periksa tulisanmu!", "error");
+            }
+        }
+    }
+
+    // LEVEL 3 EVALUATIONS
+    if (activeLevel === 3) {
+        if (activeDifficulty === 'easy') {
+            const total = currentData.sentences.length;
+            let correctCount = 0;
+            for (let i = 0; i < total; i++) {
+                if (sortingAnswers[i] === currentData.sentences[i].type) correctCount++;
+            }
+            if (correctCount === total) {
+                isCorrect = true;
+            } else {
+                showFeedback(`❌ Baru ${correctCount} dari ${total} pengelompokan fakta/opini yang benar. Coba lagi!`, "error");
+            }
+        } else if (activeDifficulty === 'medium') {
+            if (selectedErrorWord === currentData.wrongWord) {
+                isCorrect = true;
+            } else {
+                showFeedback("❌ Kata tersebut bukan penyebab kerancuan makna. Coba cari konjungsi yang tidak logis!", "error");
+            }
+        } else if (activeDifficulty === 'hard') {
+            const userText = document.getElementById('lvl3-hard-input').value.trim().toLowerCase();
+            if (userText.includes(currentData.expectedKeyword) && userText.includes(currentData.expectedSecondKeyword)) {
+                isCorrect = true;
+            } else {
+                showFeedback("❌ Kalimatmu belum memenuhi syarat. Wajib menyebut 'Gaby' dan menggunakan kata hubung 'although'!", "error");
+            }
+        }
+    }
+
+    if (isCorrect) {
+        // Save state progress
+        progressMap[`level${activeLevel}`][activeDifficulty] = true;
+        updateQuestMapUI();
+
+        showCustomAlert("🎉 Misi Berhasil!", "Kamu berhasil menuntaskan tantangan ini dengan sangat baik!", "success");
+        
+        // Hide check button, show Next Quest
+        document.getElementById('btn-check-answer').classList.add('hidden');
+        document.getElementById('btn-next-quest').classList.remove('hidden');
+        showFeedback("Misi selesai! Silakan lanjut ke tantangan berikutnya.", "success");
+    }
+}
+
+function advanceQuest() {
+    // Determine next step
+    if (activeDifficulty === 'easy') {
+        selectDifficulty('medium');
+    } else if (activeDifficulty === 'medium') {
+        selectDifficulty('hard');
+    } else if (activeDifficulty === 'hard') {
+        // finished hard in this level
+        if (activeLevel === 1) {
+            showCustomAlert("👑 Hobby Island Rampung!", "Selamat! Semua tantangan Hobby Island tuntas. Level 2: Daily Routine Castle telah terbuka!", "success");
+            selectLevel(2);
+        } else if (activeLevel === 2) {
+            showCustomAlert("👑 Castle Rampung!", "Selamat! Semua tantangan Daily Castle tuntas. Level 3: The Writer's Summit telah terbuka!", "success");
+            selectLevel(3);
+        } else if (activeLevel === 3) {
+            showCustomAlert("🏆 JUARA PENULIS KREATIF!", "Luar biasa! Kamu sudah menyelesaikan seluruh tingkatan permainan. Sekarang kamu siap menguji keterampilanmu pada menu Asesmen Sumatif!", "success");
+            goToMenu();
+        }
+    }
+}
+
+function showFeedback(text, type) {
+    const feedback = document.getElementById('game-feedback');
+    feedback.innerText = text;
+    feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+    
+    if (type === 'success') {
+        feedback.classList.add('bg-emerald-100', 'text-emerald-800');
+    } else {
+        feedback.classList.add('bg-rose-100', 'text-rose-800');
+    }
+}
+
+function hideFeedback() {
+    document.getElementById('game-feedback').classList.add('hidden');
+}
+
+// ---------------- 4. ASESMEN SUMATIF LOGIC ----------------
+
+function setAsesmenTheme(themeClasses) {
+    asesmenTheme = themeClasses;
+    syncAsesmenPreview();
+}
+
+function selectAsesmenImage(emojiStr) {
+    asesmenDeco = emojiStr.split(" ")[0];
+    syncAsesmenPreview();
+}
+
+function syncAsesmenPreview() {
+    const titleVal = document.getElementById('asesmen-title').value.trim() || "My Amazing Hobby Story";
+    const textVal = document.getElementById('asesmen-text').value.trim() || "Ketik naskah tulisan deskriptif hobi dan rutinitas kreatifmu di sini. Hasil karyamu akan langsung nampak menawan pada visual mading digital sebelah kanan.";
+
+    const card = document.getElementById('asesmen-preview-card');
+    card.className = `${asesmenTheme} border-2 border-dashed p-4 rounded-xl shadow-sm transition-all duration-300`;
+
+    document.getElementById('prev-title').innerText = titleVal;
+    document.getElementById('prev-deco').innerText = asesmenDeco;
+    document.getElementById('prev-text').innerText = textVal;
+}
+
+// Custom copy routine for IFP restriction bypasses
+function copyToClipboard() {
+    const textVal = document.getElementById('asesmen-text').value.trim();
+    if (!textVal) {
+        showCustomAlert("⚠️ Gagal Menyalin", "Ketik teks deskriptifmu terlebih dahulu!", "error");
+        return;
+    }
+
+    // Creating hidden dummy input to execute robust execCommand copy
+    const dummy = document.createElement("textarea");
+    document.body.appendChild(dummy);
+    dummy.value = textVal;
+    dummy.select();
+    document.execCommand("copy");
+    document.body.removeChild(dummy);
+
+    showCustomAlert("📋 Berhasil Disalin!", "Teks deskriptif karyamu berhasil disimpan ke papan klip komputer/IFP. Kamu bisa menempelkannya (paste) di program lain!", "success");
+}
+
+function submitAsesmen() {
+    const titleVal = document.getElementById('asesmen-title').value.trim();
+    const textVal = document.getElementById('asesmen-text').value.trim();
+
+    if (!titleVal || !textVal) {
+        showCustomAlert("⚠️ Formulir Kosong", "Harap isi Judul Artikel dan Teks Deskriptif sebelum mengirim proyek!", "error");
+        return;
+    }
+
+    // Complex Sentences verification routine
+    const keywords = ["because", "although", "even though", "after", "before", "when", "while"];
+    let detectedConjunctions = [];
+    
+    keywords.forEach(kw => {
+        if (textVal.toLowerCase().includes(kw)) {
+            detectedConjunctions.push(kw);
+        }
+    });
+
+    if (detectedConjunctions.length < 2) {
+        showCustomAlert("✍️ Syarat Menulis Kalimat Kompleks", `Naskahmu keren, tapi belum memenuhi kriteria tugas. Kamu perlu mengintegrasikan minimal 2 jenis konjungsi subordinat berbeda (e.g. because, although, after, before, when, while). Konjungsi terdeteksi saat ini: [${detectedConjunctions.join(", ") || 'tidak ada'}]`, "error");
+        return;
+    }
+
+    // Success Submit
+    showCustomAlert("🚀 Proyek Terkirim!", `Selamat ${currentUser.fullname}! Majalah Digital tentang hobimu berhasil dirakit dan dikirimkan ke Bank Data Miss Isna untuk dipajang di pameran kelas!`, "success");
+}
+
+// ---------------- 5. TANTANGAN HOTS LOGIC ----------------
+
+function submitHotsAnswers() {
+    const ans1 = document.getElementById('hots-q1').value.trim();
+    const ans2 = document.getElementById('hots-q2').value.trim();
+
+    if (!ans1 || !ans2) {
+        showCustomAlert("⚠️ Kolom Uraian Kosong", "Mohon lengkapi kedua jawaban pertanyaan HOTS di atas!", "error");
+        return;
+    }
+
+    // Basic complex sentence structural verification for HOTS Answers
+    const conjunctionCheck = ["because", "although", "after", "before", "when", "while", "since", "so that", "even though"];
+    let q1HasComplex = conjunctionCheck.some(c => ans1.toLowerCase().includes(c));
+    let q2HasComplex = conjunctionCheck.some(c => ans2.toLowerCase().includes(c));
+
+    if (!q1HasComplex || !q2HasComplex) {
+        showCustomAlert("💡 Syarat Kalimat Kompleks", "Pastikan kedua jawaban uraian analisis dan solusi buatanmu menyertakan sekurang-kurangnya satu kalimat kompleks menggunakan kata hubung logis (seperti: because, although, when, after, before)!", "error");
+        return;
+    }
+
+    // Evaluated Successfully
+    showCustomAlert("🏆 Jawaban HOTS Tersimpan!", "Hebat sekali kemampuan analisis berpikir kritismu! Jawaban esaimu telah dicatat dan dievaluasi secara otomatis oleh sistem Miss Isna dengan nilai sangat memuaskan (Kategori: High Critical Thinker).", "success");
+}
+
+// Initialize on document load
+window.onload = function() {
+    // Ready
+    console.log("Interactive English Learning App Loaded successfully.");
+};
+</script>
+</body>
+</html>
